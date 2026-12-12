@@ -1,0 +1,24 @@
+name: docs
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: Repository README cites the org profile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Profile path cited by the repository README exists
+        run: |
+          test -f README.md
+          test -f profile/README.md
+          grep -F -q 'profile/README.md' README.md
